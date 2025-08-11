@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Configuramos thymeleaf -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Ya no se renderiza Document sino la variable title -->
+  <title th:text="${title}">Document</title>
+</head>
+<body>
+  <!-- <h1>Hola mundo</h1> -->
+  <h1 th:text="${title}"></h1>
+    <ul>
+        <!-- a pesar de ser propiedades privadas usa el getName por debajo -->
+        <li th:text="${user.name}"></li>
+        <li th:text="${user.lastname}"></li>
+        <!-- Directiva th:if, evalua si user.email existe (distinto de null) -->
+        <li th:if="${user.email}" th:text="${user.email}"></li>
+        <!-- Esta es otra forma usando not, que solo funciona con booleanos -->
+        <!-- <li th:if="${not (user.email != null)}" th:text="${'no tiene email'}"></li> -->
+        <!-- Esa forma es más corta -->
+        <li th:if="${user.email == null}" th:text="${'no tiene email'}"></li>
+    </ul>
+</body>
+</html>
